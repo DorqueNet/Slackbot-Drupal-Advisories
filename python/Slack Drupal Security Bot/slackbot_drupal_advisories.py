@@ -1,22 +1,7 @@
 #!/usr/bin/env python3
 
 """
- ────────◢◣◥◤ ✨ ℂ𝕐𝔹𝔼ℝ𝕊ℙ𝔸ℂ𝔼 ✨ ◥◤◢◣────────
- ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-╔══════════════════════════════════════════╗
-║ ░░░░░░ PRETTIER RSS FEED SLACKBOT ░░░░░░ ║
-║ 🔺▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼ 🔺 ║
-║ >> Posting Drupal security advisories... ║
-╚══════════════════════════════════════════╝
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-
-Uses python's feedparser module to parse given RSS feed URLS each day.
-Grabs the <pubdate> and <link> items from the RSS feed content.
-Uses the datetime module to strip out older advisories.
 Requires Python 3 and feedparser (pip install feedparser).
-
-.·:* We want the Drupal advisories in slack to be pretty and simple. *:·.
-
 """
 
 # Grab some modules
