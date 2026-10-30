@@ -1,12 +1,3 @@
- ◢◣◥◤ ✨ ℂ𝕐𝔹𝔼ℝ𝕊ℙ𝔸ℂ𝔼 𝕒𝕥 ℂ𝕀𝕍𝕀ℂ𝔸ℂ𝕋𝕀𝕆ℕ𝕊✨ ◥◤◢◣
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-╔══════════════════════════════════════════╗
-║ ░░░░░░ PRETTIER RSS FEED SLACKBOT ░░░░░░ ║
-║ 🔺▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼▲▼ 🔺 ║
-║ >> Posting Drupal security advisories... ║
-╚══════════════════════════════════════════╝
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-
 # What is this python script?
 Drupal Security Bot was created for CivicActions Slack workspace.
 
