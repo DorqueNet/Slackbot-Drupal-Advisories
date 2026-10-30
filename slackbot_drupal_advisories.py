@@ -9,7 +9,9 @@
 ║ >> Posting Drupal security advisories... ║
 ╚══════════════════════════════════════════╝
 ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+
 Requires Python 3 and feedparser (pip install feedparser).
+Requires storing a secret variable, the incoming webform hook URL as SLACK_WEBHOOK_URL
 """
 
 # Grab some modules
@@ -30,8 +32,11 @@ FEEDS = {
     "contrib": "https://www.drupal.org/security/contrib/rss.xml",
 }
 
+# Create the function for posting to slack.
 def post_to_slack(message):
-    """Send a message to Slack using an incoming webhook."""
+    # Send a message to Slack using an incoming webhook.
+    # AI helped write this.
+    # SLACK_WEBHOOK_URL is the stored incoming webhook URL.
     webhook_url = os.environ["SLACK_WEBHOOK_URL"]
 
     payload = json.dumps({"text": message}).encode("utf-8")
@@ -55,6 +60,7 @@ messages = [
     ""
 ]
 
+# Parse the RSS.
 for name, rss_url in FEEDS.items():
 
     feed = feedparser.parse(rss_url)
@@ -69,6 +75,7 @@ for name, rss_url in FEEDS.items():
         )
 
     # Trip a runtime error if the feed is malformed.
+    # I am not sure if this is how to do it, assumed Jenkins.
     if feed.get("bozo"):
         raise RuntimeError(f"Invalid RSS feed: {feed.bozo_exception}")
 
@@ -89,11 +96,12 @@ for name, rss_url in FEEDS.items():
 
         # Convert publication date into a datetime object.
         published = datetime(
+            # 6 Means a granularity of seconds.
             *entry.published_parsed[:6],
             tzinfo=timezone.utc
         )
 
-        # Display advisories published in the last 7 days
+        # Display advisories published in the last 7 days.
         if published >= cutoff:
             project, separator, details = entry.title.partition(" - ")
             severity = details.split (" - ") [0]
@@ -103,11 +111,13 @@ for name, rss_url in FEEDS.items():
                 )
             else:
                 feed_messages.append(
+                    # Keeping full title for core because they would otherwise look too similar.
                     f":small_blue_diamond: <{entry.link}|{entry.title}>"
                 )
-    count = len(feed_messages)
 
-    messages.append(f"*{count} {name.upper()} Updates*")
+   # Count and publish number of advisories per RSS Feed for given time cutoff.
+   count = len(feed_messages)
+   messages.append(f"*{count} {name.upper()} Updates*")
 
     if feed_messages:
         messages.extend(feed_messages)
@@ -116,6 +126,6 @@ for name, rss_url in FEEDS.items():
 
     messages.append("")
 
-# Ship the advisory message to slack
+# Ship the advisory message to slack.
 if messages:
     post_to_slack("\n".join(messages))
