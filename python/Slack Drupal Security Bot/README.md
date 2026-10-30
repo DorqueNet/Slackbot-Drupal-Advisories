@@ -18,9 +18,9 @@ This uses python's feedparser module to parse given RSS feed URLS by grabbing th
 
 .·:* We want the Drupal advisories in slack to be ✨prettier✨. *:·.
 
-# What else is going to go in the readme?
-I don't know yet.
+# Requirements
+Requires Python3 and feedparser: `pip install feedparser`.
 
 # AI Note
-An LLM was consulted conversationally as a coaching tool.
+An LLM was consulted as a python coaching tool.
 Code was written by a human.
