@@ -16,7 +16,7 @@ image: python:3.11-slim
 stages:
   - run
 
-drupal_advisory_slack_bot:
+slackbot_drupal_advisories:
   stage: run
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
@@ -25,4 +25,4 @@ drupal_advisory_slack_bot:
   before_script:
     - python -m pip install feedparser
   script:
-    - python drupal_advisory_slack_bot.py
+    - python slackbot_drupal_advisories.py
