@@ -11,7 +11,7 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-image: python.3.11-slim
+image: python:3.11-slim
 
 stages:
   - run
