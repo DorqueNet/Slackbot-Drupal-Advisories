@@ -35,7 +35,6 @@ FEEDS = {
 # Create the function for posting to slack.
 def post_to_slack(message):
     # Send a message to Slack using an incoming webhook.
-    # AI helped write this.
     # SLACK_WEBHOOK_URL is the stored incoming webhook URL.
     webhook_url = os.environ["SLACK_WEBHOOK_URL"]
 
