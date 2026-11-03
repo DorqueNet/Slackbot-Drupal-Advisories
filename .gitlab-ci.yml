@@ -25,4 +25,4 @@ drupal_advisory_slack_bot:
   before_script:
     - python -m pip install feedparser
   script:
-    - python -c "import feedparser; print('feedparser is ready')"
+    - python drupal_advisory_slack_bot.py
