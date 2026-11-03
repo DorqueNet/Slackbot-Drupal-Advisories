@@ -13,5 +13,4 @@ This uses python's feedparser module to parse given RSS feed URLS by grabbing th
 Requires Python3 and feedparser: `pip install feedparser`.
 
 # AI Note
-An LLM was consulted as a python coaching tool.
-Code was written by a human.
+An LLM was consulted as a coaching tool.
