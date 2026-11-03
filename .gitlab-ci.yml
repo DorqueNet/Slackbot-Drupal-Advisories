@@ -21,7 +21,6 @@ slackbot_drupal_advisories:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPLELINE_SOURCE == "web"'
-    - if: '$CI_PIPELINE_SOURCE == "push"'
   before_script:
     - python -m pip install feedparser
   script:
