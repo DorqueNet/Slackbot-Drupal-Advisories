@@ -114,9 +114,9 @@ for name, rss_url in FEEDS.items():
                     f":small_blue_diamond: <{entry.link}|{entry.title}>"
                 )
 
-   # Count and publish number of advisories per RSS Feed for given time cutoff.
-   count = len(feed_messages)
-   messages.append(f"*{count} {name.upper()} Updates*")
+    # Count and publish number of advisories per RSS Feed for given time cutoff.
+    count = len(feed_messages)
+    messages.append(f"*{count} {name.upper()} Updates*")
 
     if feed_messages:
         messages.extend(feed_messages)
