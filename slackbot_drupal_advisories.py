@@ -73,11 +73,6 @@ for name, rss_url in FEEDS.items():
             f"Failed to fetch Drupal {name} RSS feed: HTTP {status}"
         )
 
-    # Trip a runtime error if the feed is malformed.
-    # I am not sure if this is how to do it, assumed Jenkins.
-    if feed.get("bozo"):
-        raise RuntimeError(f"Invalid RSS feed: {feed.bozo_exception}")
-
     # Log an error if the feed isn't loading, Drupal.org is down, etc.
     if feed.get("status", 200) >= 400:
         raise RuntimeError(f"Failed to fetch Drupal {name} RSS feed")
@@ -102,11 +97,14 @@ for name, rss_url in FEEDS.items():
 
         # Display advisories published in the last 7 days.
         if published >= cutoff:
+            # Divide the RSS <title> into different parts by the " - "
             project, separator, details = entry.title.partition(" - ")
             severity = details.split (" - ") [0]
+            exploit_type = details.split (" - ") [1] # putting this here in case someone ends up requesting it
+            sa_name = details.split (" - ") [2]
             if separator:
                 feed_messages.append(
-                    f":small_blue_diamond: *{project}* - <{entry.link}|{severity}>"
+                    f":small_blue_diamond: *{project}* - <{entry.link}|{sa_name}> - {severity}"
                 )
             else:
                 feed_messages.append(
