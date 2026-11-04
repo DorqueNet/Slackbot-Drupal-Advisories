@@ -33,7 +33,7 @@ FEEDS = {
 }
 
 # Create the function for posting to slack.
-def post_to_slack(message):
+def post_to_slack(webhook, message):
     # Send a message to Slack using an incoming webhook.
     # SLACK_WEBHOOK_prefixes the slack channel name and is stored in the pipeline
     # Ex. SLACK_WEBHOOK_WECMS_SECURITY
