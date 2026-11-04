@@ -35,8 +35,16 @@ FEEDS = {
 # Create the function for posting to slack.
 def post_to_slack(message):
     # Send a message to Slack using an incoming webhook.
-    # SLACK_WEBHOOK_URL is the stored incoming webhook URL.
-    webhook_url = os.environ["SLACK_WEBHOOK_URL"]
+    # SLACK_WEBHOOK_prefixes the slack channel name and is stored in the pipeline
+    # Ex. SLACK_WEBHOOK_WECMS_SECURITY
+    webhooks = [
+        value
+        for key, value in os.environ.items()
+        if key.startswith("SLACK_WEBHOOK_") and value
+    ]
+
+    for webhook in webhooks:
+        send_to_slack(webhook, message)
 
     payload = json.dumps({"text": message}).encode("utf-8")
 
