@@ -44,7 +44,7 @@ def post_to_slack(message):
     ]
 
     for webhook in webhooks:
-        send_to_slack(webhook, message)
+        post_to_slack(webhook, message)
 
     payload = json.dumps({"text": message}).encode("utf-8")
 
