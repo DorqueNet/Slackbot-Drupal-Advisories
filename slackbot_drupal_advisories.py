@@ -34,18 +34,23 @@ FEEDS = {
 
 # Create the function for posting to slack.
 def post_to_slack(message):
-    # Send a message to Slack using an incoming webhook.
-    # SLACK_WEBHOOK_URL is the stored incoming webhook URL.
-    webhook_url = os.environ["SLACK_WEBHOOK_URL"]
+    # Send a message to Slack using webhooks defined in the CICD.
+    webhooks = [
+        value
+        for key, value in os.environ.items()
+        if key.startswith("SLACK_WEBHOOK_") and value
+    ]
 
     payload = json.dumps({"text": message}).encode("utf-8")
 
-    request = Request(
-        webhook_url,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+    for webhook_url in webhooks:
+
+        request = Request(
+            webhook_url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
 
     with urlopen(request, timeout=15) as response:
         if response.status !=200:
