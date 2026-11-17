@@ -52,9 +52,9 @@ def post_to_slack(message):
             method="POST",
         )
 
-    with urlopen(request, timeout=15) as response:
-        if response.status !=200:
-            raise RuntimeError(f"Slack Returned HTTP {response.status}")
+        with urlopen(request, timeout=15) as response:
+            if response.status !=200:
+                raise RuntimeError(f"Slack Returned HTTP {response.status}")
 
 report_date = datetime.now().strftime("%m/%d/%y %H:%M")
 
