@@ -16,6 +16,8 @@ Designed to run from a scheduler every 7 days, the script uses Python's `feedpar
 - `feedparser`: `pip install feedparser`
 - A Slack incoming webhook configured as an environment variable beginning with `SLACK_WEBHOOK_` (for example, `SLACK_WEBHOOK_URL`).
 
-## AI-assisted development
+## Development & AI Transparency
 
-A large language model (LLM) was consulted as a coaching tool during the development of this project, supporting learning and problem-solving. The project's design decisions and ongoing maintenance remain the responsibility of its human maintainer.
+This project was originally designed and hand-coded by its author. A large language model (LLM) was used as a technical sounding board and learning resource during initial development, supporting conceptual exploration, problem-solving, and implementation discussions.
+
+As the project evolves, the role of AI may expand to include code contributions, testing, documentation, and maintenance. Human oversight, technical decision-making, and accountability remain central to the development process.
