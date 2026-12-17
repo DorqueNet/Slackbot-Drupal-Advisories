@@ -16,6 +16,19 @@ Designed to run from a scheduler every 7 days, the script uses Python's `feedpar
 - `feedparser`: `pip install feedparser`
 - A Slack incoming webhook configured as an environment variable beginning with `SLACK_WEBHOOK_` (for example, `SLACK_WEBHOOK_URL`).
 
+## Tests
+
+Run the offline unit tests with:
+
+```sh
+python -m pip install feedparser
+python -m unittest discover -s tests -v
+```
+
+The tests mock RSS fetching and Slack delivery, so no webhook or network access is needed when running the suite. GitHub Actions runs the tests on pushes and pull requests.
+
+To preview the report without posting to Slack, run `python print_drupal_advisories.py` (requires access to the Drupal RSS feeds).
+
 ## Development & AI Transparency
 
 This project was originally designed and hand-coded by its author. A large language model (LLM) was used as a technical sounding board and learning resource during initial development, supporting conceptual exploration, problem-solving, and implementation discussions.
