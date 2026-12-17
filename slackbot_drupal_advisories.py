@@ -21,10 +21,6 @@ import os
 from datetime import datetime, timedelta, timezone
 from urllib.request import Request, urlopen
 
-# Calculate cut off, 7 days ago.
-# We can change days=7 to hours=24.
-cutoff = datetime.now(timezone.utc) - timedelta(days=7)
-
 # Loop through the feeds.
 # This is where we could add more if ever needed.
 FEEDS = {
@@ -53,81 +49,72 @@ def post_to_slack(message):
         )
 
         with urlopen(request, timeout=15) as response:
-            if response.status !=200:
+            if response.status != 200:
                 raise RuntimeError(f"Slack Returned HTTP {response.status}")
 
-report_date = datetime.now().strftime("%m/%d/%y %H:%M")
+def generate_report(now=None):
+    """Fetch recent advisories and return a Slack-formatted report."""
+    now = now if now is not None else datetime.now().astimezone()
+    cutoff = now.astimezone(timezone.utc) - timedelta(days=7)
+    report_date = now.strftime("%m/%d/%y %H:%M")
 
-messages = [
-    ":mega::drupal-2: DRUPAL SECURITY ADVISORIES :closed_lock_with_key::drupalbot:",
-    f"From the last 7 days. _Report generated: {report_date}_",
-    ""
-]
+    messages = [
+        ":mega::drupal-2: DRUPAL SECURITY ADVISORIES :closed_lock_with_key::drupalbot:",
+        f"From the last 7 days. _Report generated: {report_date}_",
+        "",
+    ]
 
-# Parse the RSS.
-for name, rss_url in FEEDS.items():
+    for name, rss_url in FEEDS.items():
+        feed = feedparser.parse(rss_url)
+        feed_messages = []
 
-    feed = feedparser.parse(rss_url)
-    feed_messages = []
+        # Fail rather than reporting a broken feed as having no advisories.
+        status = feed.get("status")
+        if status is None or status >= 400:
+            raise RuntimeError(
+                f"Failed to fetch Drupal {name} RSS feed: HTTP {status}"
+            )
+        if feed.get("bozo"):
+            raise RuntimeError(f"Invalid RSS feed: {feed.bozo_exception}")
 
-    # Log an error if the feed isn't landing, Drupal.org is down, etc.
-    status = feed.get("status")
+        for entry in feed.entries:
+            # Skip entries without usable publication dates.
+            published_parsed = getattr(entry, "published_parsed", None)
+            if not published_parsed:
+                continue
 
-    if status is None or status >= 400:
-        raise RuntimeError(
-            f"Failed to fetch Drupal {name} RSS feed: HTTP {status}"
-        )
+            published = datetime(*published_parsed[:6], tzinfo=timezone.utc)
+            if published < cutoff:
+                continue
 
-    # Log an error if the feed isn't loading, Drupal.org is down, etc.
-    if feed.get("status", 200) >= 400:
-        raise RuntimeError(f"Failed to fetch Drupal {name} RSS feed")
-
-    # Trip a runtime error if the feed is malformed.
-    if feed.get("bozo"):
-        raise RuntimeError(f"Invalid RSS feed: {feed.bozo_exception}")
-
-    # Loop through each advisory.
-    for entry in feed.entries:
-
-        # Skip entries without publication dates.
-        if not hasattr(entry, "published_parsed"):
-            continue
-
-        # Convert publication date into a datetime object.
-        published = datetime(
-            # 6 Means a granularity of seconds.
-            *entry.published_parsed[:6],
-            tzinfo=timezone.utc
-        )
-
-        # Display advisories published in the last 7 days.
-        if published >= cutoff:
-            # Divide the RSS <title> into different parts by the " - "
+            # Expected title: project - severity - exploit type - advisory ID.
             project, separator, details = entry.title.partition(" - ")
-            severity = details.split (" - ") [0]
-            exploit_type = details.split (" - ") [1] # putting this here in case someone ends up requesting it
-            sa_name = details.split (" - ") [2]
-            if separator:
+            parts = details.split(" - ", 2)
+            if separator and len(parts) == 3:
+                severity, exploit_type, sa_name = parts
                 feed_messages.append(
                     f":small_blue_diamond: *{project}* - <{entry.link}|{sa_name}> - {severity}"
                 )
             else:
+                # Preserve the full title when it does not match the expected format.
                 feed_messages.append(
-                    # Keeping full title for core because they would otherwise look too similar.
                     f":small_blue_diamond: <{entry.link}|{entry.title}>"
                 )
 
-    # Count and publish number of advisories per RSS Feed for given time cutoff.
-    count = len(feed_messages)
-    messages.append(f"*{count} {name.upper()} Updates*")
+        count = len(feed_messages)
+        messages.append(f"*{count} {name.upper()} Updates*")
+        if feed_messages:
+            messages.extend(feed_messages)
+        else:
+            messages.append("_No new advisories._")
+        messages.append("")
 
-    if feed_messages:
-        messages.extend(feed_messages)
-    else:
-        messages.append("_No new advisories._")
+    return "\n".join(messages)
 
-    messages.append("")
 
-# Ship the advisory message to slack.
-if messages:
-    post_to_slack("\n".join(messages))
+def main():
+    post_to_slack(generate_report())
+
+
+if __name__ == "__main__":
+    main()
